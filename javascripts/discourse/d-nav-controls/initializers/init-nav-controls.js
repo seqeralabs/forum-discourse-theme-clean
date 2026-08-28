@@ -4,12 +4,11 @@ export default {
   name: "discourse-navigation-controls",
 
   initialize() {
-    withPluginApi("0.8.13", (api) => {
-      const site = api.container.lookup("site:main");
-      if (!site.mobileView) {
-        return;
-      }
-
+    withPluginApi("0.8.13", () => {
+      // The hide-on-scroll effect is scoped to mobile widths purely via CSS
+      // (`.nav-controls-hidden` rules live inside the mobile @media block in
+      // common.scss), so no JS viewport check is needed here. This avoids the
+      // deprecated static-viewport `site.mobileView` lookup.
       let scrollTop = window.scrollY;
       const body = document.body;
       const scrollMax = 0;
